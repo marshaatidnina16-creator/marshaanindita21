@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Sejarah: Upaya Mempertahankan Kemerdekaan Indonesia — Marsha Anindita</title>
+    
+    <!-- Google Fonts: Tipografi Klasik Era Kemerdekaan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tailwind & Gaya Kustom Arsip Klasik -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#F4ECD8',
+                        parchmentDark: '#E6D8B8',
+                        ink: '#2B1E16',
+                        inkLight: '#4A382B',
+                        sepiaAccent: '#8C3B2B',
+                        goldMuseum: '#A67C37',
+                        paperCard: '#FAF5E8'
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        body: ['"Lora"', 'Georgia', 'serif'],
+                        mono: ['"Courier Prime"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tekstur Kertas Perkamen & Efek Galeri Museum */
+        body {
+            background-color: #F4ECD8;
+            color: #2B1E16;
+            background-image: 
+                radial-gradient(rgba(43, 30, 22, 0.06) 1px, transparent 0),
+                radial-gradient(rgba(140, 59, 43, 0.04) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(230, 216, 184, 0.4), rgba(244, 236, 216, 0.8));
+            background-size: 28px 28px, 19px 19px, 100% 100%;
+            background-position: 0 0, 10px 10px, 0 0;
+            overflow-x: hidden;
+        }
+
+        /* Vignette halus di pinggir layar seperti melihat arsip kuno */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            box-shadow: inset 0 0 90px rgba(43, 30, 22, 0.18);
+            z-index: 40;
+        }
+
+        /* Bingkai Foto Pameran Museum (Polaroid / Archival Frame) */
+        .gallery-frame {
+            background: #FAF5E8;
+            padding: 12px 12px 28px 12px;
+            border: 1px solid #C8B696;
+            box-shadow: 0 10px 25px -5px rgba(43, 30, 22, 0.25), 0 4px 10px -2px rgba(43, 30, 22, 0.12);
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .gallery-frame:hover {
+            transform: translateY(-4px) rotate(0deg) !important;
+            box-shadow: 0 20px 35px -8px rgba(43, 30, 22, 0.35);
+        }
+
+        /* Efek Selotip Kertas Arsip (Masking Tape) */
+        .archival-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 96px;
+            height: 24px;
+            background-color: rgba(218, 199, 158, 0.78);
+            border-left: 1px dashed rgba(43, 30, 22, 0.2);
+            border-right: 1px dashed rgba(43, 30, 22, 0.2);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+
+        /* Efek Filter Foto Sepia Antik */
+        .sepia-photo {
+            filter: sepia(0.55) contrast(1.08) brightness(0.95);
+            transition: filter 0.4s ease;
+        }
+        .gallery-frame:hover .sepia-photo {
+            filter: sepia(0.25) contrast(1.05) brightness(1);
+        }
+
+        /* Stempel Merah Arsip */
+        .archive-stamp {
+            border: 3px double #8C3B2B;
+            color: #8C3B2B;
+            transform: rotate(-6deg);
+            opacity: 0.85;
+            letter-spacing: 0.12em;
+        }
+
+        /* Garis Timeline Vertikal */
+        .timeline-spine {
+            background: repeating-linear-gradient(
+                to bottom,
+                #8C3B2B 0px,
+                #8C3B2B 8px,
+                transparent 8px,
+                transparent 14px
+            );
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar Vintage */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E6D8B8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C3B2B;
+            border-radius: 5px;
+            border: 2px solid #E6D8B8;
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-sepiaAccent selection:text-parchment">
+
+    <!-- ===================================================================== -->
+    <!-- NAVIGASI KATALOG PAMERAN (STICKY HEADER)                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-parchment/95 backdrop-blur-md border-b-2 border-ink/30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Judul Arsip Kiri -->
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full border-2 border-sepiaAccent flex items-center justify-center bg-paperCard text-sepiaAccent font-display font-bold text-sm shadow-inner group-hover:bg-sepiaAccent group-hover:text-parchment transition-colors">
+                    RI
+                </div>
+                <div>
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-sepiaAccent font-bold">Katalog Pameran Sejarah</p>
+                    <h1 class="font-display font-bold text-sm sm:text-base text-ink leading-tight">Arsip Kemerdekaan 1945–1949</h1>
+                </div>
+            </a>
+
+            <!-- Navigasi Ruang Gallery Walk -->
+            <nav class="flex items-center gap-1 sm:gap-2 font-mono text-xs sm:text-sm">
+                <a href="#ruang-kurator" class="px-3 py-2 rounded-lg border border-transparent hover:border-ink/30 hover:bg-parchmentDark/60 transition-all text-ink font-bold">
+                    <span class="text-sepiaAccent">I.</span> Kurator
+                </a>
+                <a href="#ruang-diplomasi" class="px-3 py-2 rounded-lg border border-transparent hover:border-ink/30 hover:bg-parchmentDark/60 transition-all text-ink font-bold">
+                    <span class="text-sepiaAccent">II.</span> Jalur Diplomasi
+                </a>
+                <a href="#ruang-puputan" class="px-3 py-2 rounded-lg border border-transparent hover:border-ink/30 hover:bg-parchmentDark/60 transition-all text-ink font-bold">
+                    <span class="text-sepiaAccent">III.</span> Puputan Margarana
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION: GERBANG PAMERAN GALLERY WALK                            -->
+    <!-- ===================================================================== -->
+    <section id="beranda" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 border-b-2 border-ink/20">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Label Nomor Arsip -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-ink/40 bg-paperCard/80 font-mono text-xs uppercase tracking-widest text-inkLight mb-6 shadow-sm">
+                <span>No. Katalog: ARSIP-XI-TITL1-21</span>
+                <span>•</span>
+                <span>Pameran Virtual</span>
+            </div>
+
+            <!-- Tajuk Surat Kabar Kuno -->
+            <div class="border-y-4 border-double border-ink py-6 sm:py-8 px-2 mb-8 bg-paperCard/40 rounded-lg">
+                <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-sepiaAccent font-bold mb-3">
+                    Proyek Akhir Mata Pelajaran Sejarah Indonesia
+                </p>
+                <h2 class="font-display font-black text-3xl sm:text-5xl md:text-6xl text-ink leading-tight tracking-tight">
+                    UPAYA MEMPERTAHANKAN KEMERDEKAAN INDONESIA
+                </h2>
+                <p class="font-body italic text-base sm:text-xl text-inkLight mt-4 max-w-2xl mx-auto">
+                    "Menelusuri jejak perjuangan meja perundingan dan perlawanan bersenjata rakyat Indonesia demi menegakkan kedaulatan Republik (1945–1949)."
+                </p>
+            </div>
+
+            <!-- Petunjuk Gallery Walk -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm font-mono text-inkLight">
+                <span class="px-4 py-2 rounded-lg bg-parchmentDark/70 border border-ink/20">
+                    📜 Gulir ke bawah untuk menyusuri lorong pameran
+                </span>
+                <span class="px-4 py-2 rounded-lg bg-parchmentDark/70 border border-ink/20">
+                    🔍 Klik foto dokumentasi untuk memperbesar arsip
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RUANG I: PROFIL KURATOR (KARTU IDENTITAS ARSIP SISWA)                 -->
+    <!-- ===================================================================== -->
+    <section id="ruang-kurator" class="py-16 sm:py-24 px-4 border-b-2 border-ink/20">
+        <div class="max-w-4xl mx-auto reveal-item">
+            <!-- Penanda Ruang Pameran -->
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 bg-sepiaAccent text-parchment rounded font-bold">
+                    Ruang Pameran I
+                </span>
+                <div class="h-px flex-1 bg-ink/30"></div>
+                <span class="font-mono text-xs text-inkLight">KARTU IDENTITAS KURATOR</span>
+            </div>
+
+            <!-- Kartu Arsip Profil Siswa -->
+            <div class="bg-paperCard border-2 border-ink/40 rounded-xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <!-- Stempel Resmi Pojok Kanan Atas -->
+                <div class="archive-stamp hidden sm:block absolute top-6 right-6 px-3 py-1 font-mono text-xs font-bold uppercase rounded">
+                    TERVERIFIKASI • ARSIP SEKOLAH
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Kolom Foto Kurator (Bingkai Klasik) -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="gallery-frame w-60 sm:w-64 -rotate-2 cursor-pointer" onclick="openLightbox(this)">
+                            <div class="archival-tape"></div>
+                            <div class="w-full aspect-[3/4] bg-parchmentDark border border-ink/30 overflow-hidden relative flex items-center justify-center">
+                                <!-- 
+                                    CATATAN UNTUK MARSHA: 
+                                    Ganti atribut src="..." di bawah ini dengan nama file fotomu (misal: "foto-marsha.jpg") 
+                                    jika ingin menampilkan foto pribadi. Saat ini menggunakan ilustrasi arsip vintage.
+                                -->
+                                <img 
+                                    id="curator-photo"
+                                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" 
+                                    alt="Foto Kurator Marsha Anindita"
+                                    class="w-full h-full object-cover sepia-photo"
+                                    onerror="this.style.display='none'; document.getElementById('curator-fallback').classList.remove('hidden');"
+                                />
+                                <!-- Ilustrasi SVG Cadangan Jika Offline -->
+                                <div id="curator-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center bg-parchmentDark">
+                                    <svg class="w-24 h-24 text-ink/70 mb-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="50" cy="36" r="18" fill="#E6D8B8"/>
+                                        <path d="M22 86 C22 64, 78 64, 78 86" fill="#D5C39E"/>
+                                        <path d="M32 34 C32 18, 68 18, 68 34" stroke-width="3"/>
+                                    </svg>
+                                    <span class="font-mono text-xs text-ink font-bold">POTRET KURATOR</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <p class="font-mono text-xs font-bold text-ink tracking-wider uppercase">Marsha Anindita</p>
+                                <p class="font-mono text-[10px] text-inkLight">Doc. Pribadi • XI TITL 1</p>
+                            </div>
+                        </div>
+                        <p class="font-mono text-[11px] text-inkLight/80 mt-3 text-center italic">
+                            *Tip: Klik bingkai untuk melihat detail arsip
+                        </p>
+                    </div>
+
+                    <!-- Kolom Biodata & Pengantar Kuratorial -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-widest text-sepiaAccent font-bold">Berkas Penyusun Pameran</p>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Profil Siswa & Kurator</h3>
+                        </div>
+
+                        <!-- Tabel Informasi Bergaya Mesin Tik -->
+                        <div class="border-y border-ink/30 py-4 space-y-3 font-mono text-sm sm:text-base">
+                            <div class="flex flex-col sm:flex-row sm:justify-between border-b border-dashed border-ink/20 pb-2">
+                                <span class="text-inkLight">NAMA LENGKAP</span>
+                                <span class="font-bold text-ink">Marsha Anindita</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between border-b border-dashed border-ink/20 pb-2">
+                                <span class="text-inkLight">KELAS / JURUSAN</span>
+                                <span class="font-bold text-ink">XI TITL 1</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between border-b border-dashed border-ink/20 pb-2">
+                                <span class="text-inkLight">NOMOR PRESENSI</span>
+                                <span class="font-bold text-ink">21</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between">
+                                <span class="text-inkLight">TEMA KAJIAN</span>
+                                <span class="font-bold text-sepiaAccent">Mempertahankan Kemerdekaan RI</span>
+                            </div>
+                        </div>
+
+                        <!-- Catatan Kurator -->
+                        <div class="bg-parchment/80 p-4 rounded-lg border-l-4 border-sepiaAccent">
+                            <p class="font-display font-semibold text-sm text-ink mb-1">Catatan Pengantar Kurator:</p>
+                            <p class="text-sm text-inkLight leading-relaxed">
+                                "Kemerdekaan yang diproklamasikan pada 17 Agustus 1945 tidak serta-merta diterima oleh Belanda dan Sekutu. Melalui pameran digital ini, pengunjung diajak menyusuri dua jalur perjuangan bangsa: ketajaman diplomasi di meja perundingan internasional serta keberanian fisik rakyat dalam peristiwa heroik Puputan Margarana di Bali."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RUANG II: JALUR DIPLOMASI (TIMELINE GALLERY WALK)                     -->
+    <!-- ===================================================================== -->
+    <section id="ruang-diplomasi" class="py-16 sm:py-24 px-4 border-b-2 border-ink/20 bg-parchmentDark/30">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header Ruang II -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-item">
+                <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 bg-ink text-parchment rounded font-bold">
+                    Ruang Pameran II
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-ink mt-4">
+                    Perjuangan Jalur Diplomasi
+                </h2>
+                <p class="font-body text-base sm:text-lg text-inkLight mt-3 leading-relaxed">
+                    Rangkaian perundingan diplomatik dari tahun 1946 hingga 1949 untuk memperoleh pengakuan kedaulatan Republik Indonesia di mata dunia internasional.
+                </p>
+            </div>
+
+            <!-- Container Timeline Vertikal Zig-Zag -->
+            <div class="relative">
+                <!-- Garis Tulang Punggung Timeline (Tengah di Desktop, Kiri di Mobile) -->
+                <div class="timeline-spine absolute left-4 md:left-1/2 top-0 bottom-0 w-1 md:-translate-x-1/2"></div>
+
+                <!-- ITEM 1: PERUNDINGAN HOOGE VELUWE -->
+                <div class="relative mb-16 md:mb-24 reveal-item">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pl-12 md:pl-0">
+                        <!-- Titik Penanda Timeline -->
+                        <div class="absolute left-1.5 md:left-1/2 top-2 md:top-1/2 w-6 h-6 rounded-full bg-sepiaAccent border-4 border-parchment shadow-md md:-translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+
+                        <!-- Kolom Foto Dokumentasi (Kiri) -->
+                        <div class="w-full md:w-[45%] flex justify-center md:justify-end">
+                            <div class="gallery-frame w-full max-w-md -rotate-1 cursor-pointer" onclick="openLightbox(this)">
+                                <div class="archival-tape"></div>
+                                <div class="aspect-video bg-parchmentDark overflow-hidden border border-ink/20">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/St._Hubertus_hunting_lodge%2C_Hoge_Veluwe.jpg/800px-St._Hubertus_hunting_lodge%2C_Hoge_Veluwe.jpg" 
+                                        alt="Gedung St. Hubertus Hooge Veluwe Belanda"
+                                        class="w-full h-full object-cover sepia-photo"
+                                        onerror="handleImgFallback(this, 'ST. HUBERTUS • HOOGE VELUWE, BELANDA (1946)')"
+                                    />
+                                </div>
+                                <p class="font-mono text-xs text-ink mt-3 font-bold">Arsip 01: Lokasi Perundingan St. Hubertus, Belanda</p>
+                                <p class="font-mono text-[11px] text-inkLight">Sumber: Dokumentasi Sejarah Hoge Veluwe, April 1946</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Narasi Arsip (Kanan) -->
+                        <div class="w-full md:w-[45%]">
+                            <div class="bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                                <span class="font-mono text-xs font-bold text-sepiaAccent uppercase tracking-wider">14 – 24 April 1946</span>
+                                <h3 class="font-display font-bold text-2xl text-ink mt-1">Perundingan Hooge Veluwe</h3>
+                                <p class="font-mono text-xs text-inkLight mt-1 mb-4">📍 Hoge Veluwe, Belanda | Mediator: Sir Archibald Clark Kerr (Inggris)</p>
+                                
+                                <div class="space-y-2 text-sm text-inkLight leading-relaxed">
+                                    <p><strong class="text-ink">Delegasi:</strong> Indonesia diwakili oleh Mr. Suwandi, dr. Sudarsono, dan Mr. A.K. Pringgodigdo. Belanda diwakili oleh Dr. H.J. van Mook.</p>
+                                    <p><strong class="text-ink">Jalannya Perundingan:</strong> Indonesia menuntut pengakuan kedaulatan penuh atas Jawa, Madura, dan Sumatra. Namun, Belanda menolak mengakui Sumatra sebagai bagian dari RI dan hanya menawarkan status negara persemakmuran di bawah Kerajaan Belanda.</p>
+                                    <p class="p-2.5 bg-parchment rounded border-l-2 border-sepiaAccent text-ink font-medium">
+                                        <strong>Hasil & Dampak:</strong> Perundingan mengalami jalan buntu (<em>deadlock</em>) dan gagal mencapai kesepakatan karena perbedaan prinsip kedaulatan.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 2: PERUNDINGAN LINGGARJATI -->
+                <div class="relative mb-16 md:mb-24 reveal-item">
+                    <div class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-8 pl-12 md:pl-0">
+                        <div class="absolute left-1.5 md:left-1/2 top-2 md:top-1/2 w-6 h-6 rounded-full bg-sepiaAccent border-4 border-parchment shadow-md md:-translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+
+                        <!-- Kolom Foto Dokumentasi (Kanan) -->
+                        <div class="w-full md:w-[45%] flex justify-center md:justify-start">
+                            <div class="gallery-frame w-full max-w-md rotate-1 cursor-pointer" onclick="openLightbox(this)">
+                                <div class="archival-tape"></div>
+                                <div class="aspect-video bg-parchmentDark overflow-hidden border border-ink/20">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Linggadjati_1946.jpg/800px-Linggadjati_1946.jpg" 
+                                        alt="Suasana Perundingan Linggarjati 1946"
+                                        class="w-full h-full object-cover sepia-photo"
+                                        onerror="handleImgFallback(this, 'PERUNDINGAN LINGGARJATI • KUNINGAN (NOV 1946)')"
+                                    />
+                                </div>
+                                <p class="font-mono text-xs text-ink mt-3 font-bold">Arsip 02: Delegasi Indonesia & Belanda di Linggarjati</p>
+                                <p class="font-mono text-[11px] text-inkLight">Sumber: Koleksi Tropenmuseum / ANRI, November 1946</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Narasi Arsip (Kiri) -->
+                        <div class="w-full md:w-[45%]">
+                            <div class="bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                                <span class="font-mono text-xs font-bold text-sepiaAccent uppercase tracking-wider">10 – 15 November 1946 (Disahkan 25 Maret 1947)</span>
+                                <h3 class="font-display font-bold text-2xl text-ink mt-1">Perundingan Linggarjati</h3>
+                                <p class="font-mono text-xs text-inkLight mt-1 mb-4">📍 Linggarjati, Kuningan, Jawa Barat | Mediator: Lord Killearn</p>
+                                
+                                <div class="space-y-2 text-sm text-inkLight leading-relaxed">
+                                    <p><strong class="text-ink">Tokoh Kunci:</strong> Sutan Sjahrir (Ketua Delegasi RI) dan Prof. Wim Schermerhorn (Ketua Komisi Jenderal Belanda).</p>
+                                    <p><strong class="text-ink">Isi Pokok Perjanjian:</strong></p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Belanda mengakui secara <em>de facto</em> wilayah RI meliputi Jawa, Madura, dan Sumatra.</li>
+                                        <li>RI dan Belanda bekerja sama membentuk Negara Indonesia Serikat (RIS) paling lambat 1 Januari 1949.</li>
+                                        <li>RIS dan Belanda membentuk Uni Indonesia-Belanda yang diketuai Ratu Belanda.</li>
+                                    </ul>
+                                    <p class="p-2.5 bg-parchment rounded border-l-2 border-sepiaAccent text-ink font-medium">
+                                        <strong>Dampak:</strong> Wilayah RI menyempit, namun RI mendapat pengakuan <em>de facto</em> internasional (Inggris, AS, Mesir). Belanda kemudian melanggarnya lewat Agresi Militer I (21 Juli 1947).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 3: PERUNDINGAN RENVILLE -->
+                <div class="relative mb-16 md:mb-24 reveal-item">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pl-12 md:pl-0">
+                        <div class="absolute left-1.5 md:left-1/2 top-2 md:top-1/2 w-6 h-6 rounded-full bg-sepiaAccent border-4 border-parchment shadow-md md:-translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+
+                        <!-- Kolom Foto Dokumentasi (Kiri) -->
+                        <div class="w-full md:w-[45%] flex justify-center md:justify-end">
+                            <div class="gallery-frame w-full max-w-md -rotate-1 cursor-pointer" onclick="openLightbox(this)">
+                                <div class="archival-tape"></div>
+                                <div class="aspect-video bg-parchmentDark overflow-hidden border border-ink/20">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/USS_Renville_%28APA-227%29.jpg/800px-USS_Renville_%28APA-227%29.jpg" 
+                                        alt="Kapal Perang USS Renville"
+                                        class="w-full h-full object-cover sepia-photo"
+                                        onerror="handleImgFallback(this, 'KAPAL PERANG USS RENVILLE • TELUK JAKARTA (1948)')"
+                                    />
+                                </div>
+                                <p class="font-mono text-xs text-ink mt-3 font-bold">Arsip 03: Geladak Kapal USS Renville di Teluk Jakarta</p>
+                                <p class="font-mono text-[11px] text-inkLight">Sumber: US Navy Archives / Wikimedia Commons, Jan 1948</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Narasi Arsip (Kanan) -->
+                        <div class="w-full md:w-[45%]">
+                            <div class="bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                                <span class="font-mono text-xs font-bold text-sepiaAccent uppercase tracking-wider">8 Desember 1947 – 17 Januari 1948</span>
+                                <h3 class="font-display font-bold text-2xl text-ink mt-1">Perundingan Renville</h3>
+                                <p class="font-mono text-xs text-inkLight mt-1 mb-4">📍 Kapal USS Renville (Teluk Jakarta) | Mediator: Komisi Tiga Negara (KTN)</p>
+                                
+                                <div class="space-y-2 text-sm text-inkLight leading-relaxed">
+                                    <p><strong class="text-ink">Tokoh Kunci:</strong> Mr. Amir Sjarifuddin (RI) dan R. Abdul Kadir Widjojoatmodjo (Belanda), ditengahi KTN (Australia, Belgia, Amerika Serikat).</p>
+                                    <p><strong class="text-ink">Isi Pokok Perjanjian:</strong></p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Belanda hanya mengakui Jawa Tengah, Yogyakarta, dan sebagian kecil Sumatra sebagai wilayah RI.</li>
+                                        <li>Disetujuinya garis demarkasi "Garis Van Mook" yang memisahkan wilayah RI dan daerah pendudukan Belanda.</li>
+                                        <li>TNI harus ditarik mundur dari kantong-kantong gerilya di Jawa Barat dan Jawa Timur (Peristiwa Long March Siliwangi).</li>
+                                    </ul>
+                                    <p class="p-2.5 bg-parchment rounded border-l-2 border-sepiaAccent text-ink font-medium">
+                                        <strong>Dampak:</strong> Kabinet Amir Sjarifuddin jatuh karena dianggap terlalu merugikan RI, dan Belanda kembali mengingkari perjanjian dengan Agresi Militer II (19 Desember 1948).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 4: PERUNDINGAN ROEM-ROYEN -->
+                <div class="relative mb-16 md:mb-24 reveal-item">
+                    <div class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-8 pl-12 md:pl-0">
+                        <div class="absolute left-1.5 md:left-1/2 top-2 md:top-1/2 w-6 h-6 rounded-full bg-sepiaAccent border-4 border-parchment shadow-md md:-translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+
+                        <!-- Kolom Foto Dokumentasi (Kanan) -->
+                        <div class="w-full md:w-[45%] flex justify-center md:justify-start">
+                            <div class="gallery-frame w-full max-w-md rotate-1 cursor-pointer" onclick="openLightbox(this)">
+                                <div class="archival-tape"></div>
+                                <div class="aspect-video bg-parchmentDark overflow-hidden border border-ink/20">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Roem-Van_Roijen_Agreement_1949.jpg/800px-Roem-Van_Roijen_Agreement_1949.jpg" 
+                                        alt="Penandatanganan Perjanjian Roem-Royen 1949"
+                                        class="w-full h-full object-cover sepia-photo"
+                                        onerror="handleImgFallback(this, 'PERUNDINGAN ROEM-ROYEN • HOTEL DES INDES (7 MEI 1949)')"
+                                    />
+                                </div>
+                                <p class="font-mono text-xs text-ink mt-3 font-bold">Arsip 04: Mr. Mohammad Roem & Dr. J.H. van Royen</p>
+                                <p class="font-mono text-[11px] text-inkLight">Sumber: Arsip Nasional RI (ANRI), 7 Mei 1949</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Narasi Arsip (Kiri) -->
+                        <div class="w-full md:w-[45%]">
+                            <div class="bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                                <span class="font-mono text-xs font-bold text-sepiaAccent uppercase tracking-wider">14 April – 7 Mei 1949</span>
+                                <h3 class="font-display font-bold text-2xl text-ink mt-1">Perundingan Roem-Royen</h3>
+                                <p class="font-mono text-xs text-inkLight mt-1 mb-4">📍 Hotel Des Indes, Jakarta | Mediator: Merle Cochran (UNCI)</p>
+                                
+                                <div class="space-y-2 text-sm text-inkLight leading-relaxed">
+                                    <p><strong class="text-ink">Latar Belakang:</strong> Tekanan Dewan Keamanan PBB dan kecaman dunia terhadap Agresi Militer Belanda II serta Serangan Umum 1 Maret 1949 di Yogyakarta.</p>
+                                    <p><strong class="text-ink">Isi Kesepakatan (Roem-Royen Statements):</strong></p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Pemerintah RI (Soekarno-Hatta) dibebaskan dan dikembalikan ke Yogyakarta.</li>
+                                        <li>Penghentian perang gerilya oleh RI dan penghentian operasi militer oleh Belanda.</li>
+                                        <li>Belanda menyetujui penyelenggaraan Konferensi Meja Bundar (KMB) secepatnya di Den Haag.</li>
+                                    </ul>
+                                    <p class="p-2.5 bg-parchment rounded border-l-2 border-sepiaAccent text-ink font-medium">
+                                        <strong>Dampak:</strong> Ibu kota Yogyakarta kembali ke tangan RI pada 29 Juni 1949 dan mandat PDRI dikembalikan kepada Presiden Soekarno.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 5: KONFERENSI INTER-INDONESIA -->
+                <div class="relative mb-16 md:mb-24 reveal-item">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pl-12 md:pl-0">
+                        <div class="absolute left-1.5 md:left-1/2 top-2 md:top-1/2 w-6 h-6 rounded-full bg-sepiaAccent border-4 border-parchment shadow-md md:-translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+
+                        <!-- Kolom Foto Dokumentasi (Kiri) -->
+                        <div class="w-full md:w-[45%] flex justify-center md:justify-end">
+                            <div class="gallery-frame w-full max-w-md -rotate-1 cursor-pointer" onclick="openLightbox(this)">
+                                <div class="archival-tape"></div>
+                                <div class="aspect-video bg-parchmentDark overflow-hidden border border-ink/20">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Sultan_Hamid_II_and_Mohammad_Hatta_1949.jpg/800px-Sultan_Hamid_II_and_Mohammad_Hatta_1949.jpg" 
+                                        alt="Moh. Hatta dan Sultan Hamid II dalam Konferensi Inter-Indonesia"
+                                        class="w-full h-full object-cover sepia-photo"
+                                        onerror="handleImgFallback(this, 'KONFERENSI INTER-INDONESIA • YOGYAKARTA & JAKARTA (1949)')"
+                                    />
+                                </div>
+                                <p class="font-mono text-xs text-ink mt-3 font-bold">Arsip 05: Drs. Moh. Hatta (RI) & Sultan Hamid II (BFO)</p>
+                                <p class="font-mono text-[11px] text-inkLight">Sumber: Dokumentasi Persatuan RI–BFO, Juli 1949</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Narasi Arsip (Kanan) -->
+                        <div class="w-full md:w-[45%]">
+                            <div class="bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                                <span class="font-mono text-xs font-bold text-sepiaAccent uppercase tracking-wider">19–22 Juli 1949 (Yogyakarta) & 31 Juli–2 Agustus 1949 (Jakarta)</span>
+                                <h3 class="font-display font-bold text-2xl text-ink mt-1">Konferensi Inter-Indonesia</h3>
+                                <p class="font-mono text-xs text-inkLight mt-1 mb-4">📍 Yogyakarta & Jakarta | Peserta: Delegasi RI & BFO (Negara Boneka Belanda)</p>
+                                
+                                <div class="space-y-2 text-sm text-inkLight leading-relaxed">
+                                    <p><strong class="text-ink">Tujuan Strategis:</strong> Menyatukan pandangan dan sikap politik antara Republik Indonesia (dipimpin Drs. Moh. Hatta) dengan Bijeenkomst voor Federaal Overleg / BFO (dipimpin Sultan Hamid II) sebelum menghadapi Belanda di KMB.</p>
+                                    <p><strong class="text-ink">Keputusan Penting:</strong></p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Negara Indonesia Serikat disetujui bernama <strong>Republik Indonesia Serikat (RIS)</strong> berdasarkan demokrasi dan federalisme.</li>
+                                        <li>Bendera RIS adalah Sang Merah Putih, lagu kebangsaan Indonesia Raya, dan bahasa resmi Bahasa Indonesia.</li>
+                                        <li>Angkatan Perang RIS (APRIS) berintikan TNI.</li>
+                                    </ul>
+                                    <p class="p-2.5 bg-parchment rounded border-l-2 border-sepiaAccent text-ink font-medium">
+                                        <strong>Dampak:</strong> Gagalkan politik adu domba (<em>devide et impera</em>) Belanda karena BFO berbalik mendukung penuh posisi RI.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 6: KONFERENSI MEJA BUNDAR (KMB) -->
+                <div class="relative reveal-item">
+                    <div class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-8 pl-12 md:pl-0">
+                        <div class="absolute left-1.5 md:left-1/2 top-2 md:top-1/2 w-6 h-6 rounded-full bg-goldMuseum border-4 border-parchment shadow-md md:-translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+
+                        <!-- Kolom Foto Dokumentasi (Kanan) -->
+                        <div class="w-full md:w-[45%] flex justify-center md:justify-start">
+                            <div class="gallery-frame w-full max-w-md rotate-1 cursor-pointer" onclick="openLightbox(this)">
+                                <div class="archival-tape"></div>
+                                <div class="aspect-video bg-parchmentDark overflow-hidden border border-ink/20">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Round_Table_Conference_in_The_Hague%2C_1949.jpg/800px-Round_Table_Conference_in_The_Hague%2C_1949.jpg" 
+                                        alt="Suasana Konferensi Meja Bundar di Den Haag 1949"
+                                        class="w-full h-full object-cover sepia-photo"
+                                        onerror="handleImgFallback(this, 'KONFERENSI MEJA BUNDAR • RIDDERZAAL, DEN HAAG (1949)')"
+                                    />
+                                </div>
+                                <p class="font-mono text-xs text-ink mt-3 font-bold">Arsip 06: Sidang Pleno KMB di Ridderzaal, Den Haag</p>
+                                <p class="font-mono text-[11px] text-inkLight">Sumber: Nationaal Archief Belanda, Agustus–November 1949</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Narasi Arsip (Kiri) -->
+                        <div class="w-full md:w-[45%]">
+                            <div class="bg-paperCard border-2 border-goldMuseum/60 rounded-xl p-6 shadow-lg">
+                                <span class="font-mono text-xs font-bold text-sepiaAccent uppercase tracking-wider">23 Agustus – 2 November 1949 (Pengakuan Kedaulatan: 27 Des 1949)</span>
+                                <h3 class="font-display font-bold text-2xl text-ink mt-1">Konferensi Meja Bundar (KMB)</h3>
+                                <p class="font-mono text-xs text-inkLight mt-1 mb-4">📍 Ridderzaal, Den Haag, Belanda | Mediator: UNCI</p>
+                                
+                                <div class="space-y-2 text-sm text-inkLight leading-relaxed">
+                                    <p><strong class="text-ink">Tokoh Kunci:</strong> Drs. Moh. Hatta (Ketua Delegasi RI), Sultan Hamid II (BFO), dan J.H. van Maarseveen (Belanda).</p>
+                                    <p><strong class="text-ink">Hasil Utama KMB:</strong></p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Belanda mengakui kedaulatan penuh, tidak bersyarat, dan tidak dapat dicabut kepada RIS selambat-lambatnya 30 Desember 1949.</li>
+                                        <li>Masalah status Irian Barat ditunda penyelesaiannya selama 1 tahun setelah penyerahan kedaulatan.</li>
+                                        <li>Dibentuknya Uni Indonesia-Belanda berdasarkan kerja sama sukarela dan sederajat.</li>
+                                    </ul>
+                                    <p class="p-2.5 bg-sepiaAccent/10 rounded border-l-4 border-sepiaAccent text-ink font-semibold">
+                                        <strong>Puncak Diplomasi:</strong> Pada 27 Desember 1949, Ratu Juliana menandatangani akta penyerahan kedaulatan di Amsterdam (kepada Moh. Hatta), bersamaan dengan upacara di Jakarta (Sri Sultan Hamengkubuwono IX & Lovink).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RUANG III: REVOLUSI FISIK — PUPUTAN MARGARANA (20 NOVEMBER 1946)      -->
+    <!-- ===================================================================== -->
+    <section id="ruang-puputan" class="py-16 sm:py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header Ruang III -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal-item">
+                <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 bg-sepiaAccent text-parchment rounded font-bold">
+                    Ruang Pameran III • Revolusi Fisik
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-ink mt-4">
+                    Puputan Margarana
+                </h2>
+                <p class="font-mono text-sm text-sepiaAccent font-bold mt-2">
+                    20 NOVEMBER 1946 • DESA MARGA, KABUPATEN TABANAN, BALI
+                </p>
+                <p class="font-body text-base sm:text-lg text-inkLight mt-3 leading-relaxed">
+                    Perang habis-habisan (<em>Puputan</em>) pasukan Resimen Sunda Kecil "Ciung Wanara" di bawah pimpinan Letkol I Gusti Ngurah Rai dalam menolak ambisi Belanda mendirikan Negara Indonesia Timur (NIT).
+                </p>
+            </div>
+
+            <!-- KUTIPAN SURAT BALASAN IKONIK I GUSTI NGURAH RAI -->
+            <div class="max-w-4xl mx-auto mb-16 reveal-item">
+                <div class="bg-paperCard border-2 border-ink/40 rounded-xl p-6 sm:p-10 shadow-lg relative">
+                    <div class="font-mono text-xs uppercase tracking-widest text-sepiaAccent font-bold mb-3 flex items-center gap-2">
+                        <span>📜 ARSIP DOKUMEN ASLI — SURAT BALASAN KEPADA LETKOL TER MEULEN (18 MEI 1946)</span>
+                    </div>
+                    <blockquote class="font-display italic text-lg sm:text-2xl text-ink leading-relaxed border-l-4 border-sepiaAccent pl-5 py-1">
+                        "Tentang keamanan di Bali adalah urusan kami. Semenjak pendaratan tentara Belanda, pulau menjadi tidak aman. Bukti telah nyata, penderitaan rakyat tidak dapat diatasi. Keamanan terjamin apabila Belanda pergi dari Bali... Bali bukan tempat perundingan diplomatik, dan saya tidak akan berkompromi. Atas nama rakyat Bali, kami hanya menginginkan lenyapnya Belanda dari Pulau Bali atau kami sanggup dan berjanji bertempur terus sampai cita-cita kita tercapai!"
+                    </blockquote>
+                    <footer class="mt-4 font-mono text-xs sm:text-sm font-bold text-inkLight text-right">
+                        — Letnan Kolonel I Gusti Ngurah Rai (Komandan Resimen Sunda Kecil)
+                    </footer>
+                </div>
+            </div>
+
+            <!-- GALERI POTRET TOKOH PENTING REVOLUSI FISIK (PUPUTAN MARGARANA) -->
+            <div class="mb-20 reveal-item">
+                <div class="flex items-center gap-4 mb-8">
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">Galeri Tokoh Kunci Puputan Margarana</h3>
+                    <div class="h-px flex-1 bg-ink/30"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- TOKOH UTAMA 1: I GUSTI NGURAH RAI -->
+                    <div class="bg-paperCard border-2 border-goldMuseum/70 rounded-xl p-5 shadow-lg flex flex-col">
+                        <div class="gallery-frame w-full mb-5 cursor-pointer" onclick="openLightbox(this)">
+                            <div class="archival-tape"></div>
+                            <div class="aspect-[3/4] bg-parchmentDark overflow-hidden border border-ink/20">
+                                <img 
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/I_Gusti_Ngurah_Rai.jpg/600px-I_Gusti_Ngurah_Rai.jpg" 
+                                    alt="Potret Pahlawan Nasional I Gusti Ngurah Rai"
+                                    class="w-full h-full object-cover sepia-photo"
+                                    onerror="handleImgFallback(this, 'LETKOL I GUSTI NGURAH RAI (1917–1946)')"
+                                />
+                            </div>
+                            <p class="font-mono text-xs font-bold text-ink mt-2 text-center">I Gusti Ngurah Rai</p>
+                            <p class="font-mono text-[10px] text-inkLight text-center">Pahlawan Nasional RI</p>
+                        </div>
+                        <span class="font-mono text-[11px] font-bold uppercase text-sepiaAccent">Panglima Tertinggi • Ciung Wanara</span>
+                        <h4 class="font-display font-bold text-xl text-ink mt-1">Letkol I Gusti Ngurah Rai</h4>
+                        <p class="font-mono text-xs text-inkLight mb-3">Lahir: Carangsari, Badung, 30 Januari 1917</p>
+                        <p class="text-sm text-inkLight leading-relaxed flex-1">
+                            Komandan Resimen Sunda Kecil yang memimpin pasukan <strong>Ciung Wanara</strong>. Ia tegas menolak ajakan kompromi Belanda dalam pembentukan Negara Indonesia Timur (NIT) dan memimpin perang <em>Puputan</em> hingga gugur bersama seluruh pasukannya pada 20 November 1946.
+                        </p>
+                    </div>
+
+                    <!-- TOKOH 2: I GUSTI PUTU WISNU -->
+                    <div class="bg-paperCard border border-ink/30 rounded-xl p-5 shadow-md flex flex-col">
+                        <div class="gallery-frame w-full mb-5 cursor-pointer" onclick="openLightbox(this)">
+                            <div class="archival-tape"></div>
+                            <div class="aspect-[3/4] bg-parchmentDark overflow-hidden border border-ink/20 flex items-center justify-center">
+                                <!-- Ilustrasi Potret Arsip Perwira TKR Sunda Kecil -->
+                                <svg class="w-full h-full bg-[#E6D8B8] p-6 text-ink" viewBox="0 0 200 260" fill="none">
+                                    <rect x="8" y="8" width="184" height="244" stroke="#8C3B2B" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <circle cx="100" cy="95" r="36" fill="#D2BFA0" stroke="#2B1E16" stroke-width="2"/>
+                                    <path d="M62 78 C68 52, 132 52, 138 78 L145 84 L55 84 Z" fill="#4A382B"/>
+                                    <path d="M42 225 C45 165, 155 165, 158 225" fill="#5C4738" stroke="#2B1E16" stroke-width="2"/>
+                                    <path d="M84 165 L100 190 L116 165" stroke="#FAF5E8" stroke-width="2"/>
+                                    <text x="100" y="242" text-anchor="middle" fill="#2B1E16" font-family="Courier Prime, monospace" font-size="10" font-weight="bold">ARSIP PERWIRA STAF</text>
+                                </svg>
+                            </div>
+                            <p class="font-mono text-xs font-bold text-ink mt-2 text-center">Mayor I Gusti Putu Wisnu</p>
+                            <p class="font-mono text-[10px] text-inkLight text-center">Kepala Staf Resimen Sunda Kecil</p>
+                        </div>
+                        <span class="font-mono text-[11px] font-bold uppercase text-sepiaAccent">Kepala Staf & Ahli Strategi</span>
+                        <h4 class="font-display font-bold text-xl text-ink mt-1">Mayor I Gusti Putu Wisnu</h4>
+                        <p class="font-mono text-xs text-inkLight mb-3">Wakil & Tangan Kanan Ngurah Rai</p>
+                        <p class="text-sm text-inkLight leading-relaxed flex-1">
+                            Kepala Staf Markas Besar Umum (MBU) Dewan Perjuangan Rakyat Indonesia Sunda Kecil. Berperan vital mengatur taktik gerilya, pengiriman kurir logistik ke Jawa, serta memimpin pertahanan sayap pasukan Ciung Wanara hingga gugur di medan laga Margarana.
+                        </p>
+                    </div>
+
+                    <!-- TOKOH 3: SUBROTO ARYO MATARAM -->
+                    <div class="bg-paperCard border border-ink/30 rounded-xl p-5 shadow-md flex flex-col">
+                        <div class="gallery-frame w-full mb-5 cursor-pointer" onclick="openLightbox(this)">
+                            <div class="archival-tape"></div>
+                            <div class="aspect-[3/4] bg-parchmentDark overflow-hidden border border-ink/20 flex items-center justify-center">
+                                <!-- Ilustrasi Potret Arsip Kapten Subroto Aryo Mataram -->
+                                <svg class="w-full h-full bg-[#E6D8B8] p-6 text-ink" viewBox="0 0 200 260" fill="none">
+                                    <rect x="8" y="8" width="184" height="244" stroke="#8C3B2B" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <circle cx="100" cy="95" r="36" fill="#D2BFA0" stroke="#2B1E16" stroke-width="2"/>
+                                    <path d="M64 76 C70 55, 130 55, 136 76" stroke="#2B1E16" stroke-width="6" stroke-linecap="round"/>
+                                    <path d="M42 225 C45 165, 155 165, 158 225" fill="#4A382B" stroke="#2B1E16" stroke-width="2"/>
+                                    <polygon points="100,172 93,185 107,185" fill="#A67C37"/>
+                                    <text x="100" y="242" text-anchor="middle" fill="#2B1E16" font-family="Courier Prime, monospace" font-size="10" font-weight="bold">ARSIP KOMANDAN TEMPUR</text>
+                                </svg>
+                            </div>
+                            <p class="font-mono text-xs font-bold text-ink mt-2 text-center">Kapten Subroto Aryo Mataram</p>
+                            <p class="font-mono text-[10px] text-inkLight text-center">Komandan Sektor Barat / Logistik</p>
+                        </div>
+                        <span class="font-mono text-[11px] font-bold uppercase text-sepiaAccent">Komandan Tempur & Penghubung</span>
+                        <h4 class="font-display font-bold text-xl text-ink mt-1">Kapten Subroto Aryo Mataram</h4>
+                        <p class="font-mono text-xs text-inkLight mb-3">Perwira Pasukan Ciung Wanara</p>
+                        <p class="text-sm text-inkLight leading-relaxed flex-1">
+                            Perwira penghubung antara markas besar TKR di Yogyakarta dengan pasukan pejuang di Bali. Ia turut memimpin operasi pelucutan senjata tangsi polisi NICA di Tabanan serta bertempur hingga titik darah penghabisan di Desa Marga.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KRONOLOGI PERISTIWA PUPUTAN MARGARANA (TIMELINE SINGLE-PAGE) -->
+            <div class="reveal-item">
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 bg-ink text-parchment rounded font-bold">
+                        Kronologi Peristiwa
+                    </span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">Detik-Detik Puputan Margarana</h3>
+                    <div class="h-px flex-1 bg-ink/30 hidden sm:block"></div>
+                </div>
+
+                <!-- Timeline Kronologi Vertikal dengan Nomor Babak -->
+                <div class="relative pl-8 sm:pl-12 space-y-10 before:content-[''] before:absolute before:left-3 sm:before:left-5 before:top-2 before:bottom-2 before:w-1 before:bg-sepiaAccent/70">
+                    
+                    <!-- KRONOLOGI 1 -->
+                    <div class="relative bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                        <div class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-sepiaAccent text-parchment font-mono font-bold text-xs sm:text-sm flex items-center justify-center border-4 border-parchment shadow">
+                            01
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-xs font-bold text-sepiaAccent uppercase">2 – 3 Maret 1946 • Latar Belakang</span>
+                            <span class="font-mono text-xs px-2.5 py-0.5 bg-parchmentDark rounded text-ink">Pendaratan NICA</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-ink mb-2">Pendaratan Pasukan Belanda & Ambisi Negara Indonesia Timur (NIT)</h4>
+                        <p class="text-sm sm:text-base text-inkLight leading-relaxed">
+                            Sekitar 2.000 tentara Belanda (NICA) mendarat di Pantai Sanur, Bali dengan tujuan memisahkan Bali dari Republik Indonesia dan menjadikannya bagian dari negara boneka <strong>Negara Indonesia Timur (NIT)</strong>. Saat itu, Letkol I Gusti Ngurah Rai sedang berada di Yogyakarta untuk berkonsultasi dengan Markas Besar Tentara (MBT) mengenai pembinaan Resimen Sunda Kecil.
+                        </p>
+                    </div>
+
+                    <!-- KRONOLOGI 2 -->
+                    <div class="relative bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                        <div class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-sepiaAccent text-parchment font-mono font-bold text-xs sm:text-sm flex items-center justify-center border-4 border-parchment shadow">
+                            02
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-xs font-bold text-sepiaAccent uppercase">April – Mei 1946 • Konsolidasi</span>
+                            <span class="font-mono text-xs px-2.5 py-0.5 bg-parchmentDark rounded text-ink">Pasukan Ciung Wanara</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-ink mb-2">Pembentukan Pasukan Ciung Wanara & Penolakan Bujukan Belanda</h4>
+                        <p class="text-sm sm:text-base text-inkLight leading-relaxed">
+                            Sekembalinya dari Jawa, I Gusti Ngurah Rai menghimpun seluruh laskar pejuang Bali dalam satu kesatuan tempur bernama <strong>Pasukan Ciung Wanara</strong>. Komandan pasukan Belanda, Letkol Ter Meulen, mengirim surat membujuk Ngurah Rai agar bersedia diajak berunding dan bergabung dengan NIT. Pada 18 Mei 1946, Ngurah Rai membalas surat tersebut dengan tegas menolak segala bentuk kompromi.
+                        </p>
+                    </div>
+
+                    <!-- KRONOLOGI 3 -->
+                    <div class="relative bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                        <div class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-sepiaAccent text-parchment font-mono font-bold text-xs sm:text-sm flex items-center justify-center border-4 border-parchment shadow">
+                            03
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-xs font-bold text-sepiaAccent uppercase">18 November 1946 • Serangan Malam</span>
+                            <span class="font-mono text-xs px-2.5 py-0.5 bg-parchmentDark rounded text-ink">Tangsi NICA Tabanan</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-ink mb-2">Penyerbuan & Pelucutan Senjata Polisi NICA di Tabanan</h4>
+                        <p class="text-sm sm:text-base text-inkLight leading-relaxed">
+                            Untuk menambah persediaan senjata, pada malam tanggal 18 November 1946, pasukan Ciung Wanara melancarkan serangan kilat ke tangsi polisi NICA di Kota Tabanan. Serangan ini berhasil gemilang; seluruh penjaga tangsi menyerah dan puluhan pucuk senjata beserta amunisinya berhasil dirampas. Setelah itu, pasukan ditarik mundur untuk berkonsentrasi di <strong>Desa Marga, Kecamatan Marga, Tabanan</strong>.
+                        </p>
+                    </div>
+
+                    <!-- KRONOLOGI 4 -->
+                    <div class="relative bg-paperCard border border-ink/30 rounded-xl p-6 shadow-md">
+                        <div class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-sepiaAccent text-parchment font-mono font-bold text-xs sm:text-sm flex items-center justify-center border-4 border-parchment shadow">
+                            04
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-xs font-bold text-sepiaAccent uppercase">20 November 1946 (Pukul 05.30 WITA) • Pengepungan</span>
+                            <span class="font-mono text-xs px-2.5 py-0.5 bg-parchmentDark rounded text-ink">Operasi Pembersihan Belanda</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-ink mb-2">Pengepungan Besar-Besaran di Desa Marga</h4>
+                        <p class="text-sm sm:text-base text-inkLight leading-relaxed">
+                            Mengetahui posisi pasukan Ciung Wanara di Desa Marga, Belanda mengerahkan seluruh kekuatan tempurnya dari seluruh Bali (pasukan infanteri <em>Gajah Merah</em>, artileri, serta pesawat pengebom dari Makassar) untuk mengepung rapat Desa Marga sejak dini hari. Pertempuran sengit pecah di area persawahan dan ladang jagung sekitar pukul 09.00 WITA.
+                        </p>
+                    </div>
+
+                    <!-- KRONOLOGI 5 -->
+                    <div class="relative bg-paperCard border-2 border-sepiaAccent rounded-xl p-6 shadow-lg">
+                        <div class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-ink text-parchment font-mono font-bold text-xs sm:text-sm flex items-center justify-center border-4 border-parchment shadow">
+                            05
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-xs font-bold text-sepiaAccent uppercase">20 November 1946 (Siang – Sore) • Klimaks</span>
+                            <span class="font-mono text-xs px-2.5 py-0.5 bg-sepiaAccent text-parchment rounded font-bold">PUPUTAN</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl sm:text-2xl text-ink mb-2">Pekik "Puputan!" dan Gugurnya 96 Pahlawan Bangsa</h4>
+                        <p class="text-sm sm:text-base text-inkLight leading-relaxed mb-4">
+                            Dalam posisi terkepung oleh ratusan tentara bersenjata lengkap dan hujan bom dari udara, Letkol I Gusti Ngurah Rai menolak menyerah dan mengomando pasukan untuk melakukan <strong>"Puputan"</strong> — tradisi perang habis-habisan masyarakat Bali hingga titik darah penghabisan. Dengan bayonet terhunus, sisa pasukan Ciung Wanara menyerbu ke arah garis pertahanan Belanda.
+                        </p>
+                        <div class="p-4 bg-parchment rounded-lg border border-ink/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="font-mono text-xs font-bold text-sepiaAccent uppercase">Catatan Dampak Sejarah</p>
+                                <p class="text-sm text-ink mt-1">
+                                    Letkol I Gusti Ngurah Rai bersama <strong>96 orang anggota Pasukan Ciung Wanara</strong> gugur sebagai kusuma bangsa. Di pihak Belanda, sekitar 400 prajurit tewas. Lokasi pertempuran kini diabadikan sebagai <strong>Taman Pujaan Bangsa Margarana</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER PENUTUP PAMERAN ARSIP                                          -->
+    <!-- ===================================================================== -->
+    <footer class="bg-ink text-parchment py-12 px-4 border-t-4 border-double border-goldMuseum">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <p class="font-mono text-xs uppercase tracking-widest text-goldMuseum">Merdeka atau Mati • 1945–1949</p>
+                <h4 class="font-display font-bold text-xl sm:text-2xl mt-1">Arsip Sejarah Indonesia</h4>
+                <p class="font-body text-sm text-parchment/80 mt-1">
+                    Disusun oleh <strong class="text-parchment">Marsha Anindita</strong> • Kelas XI TITL 1 • Presensi 21
+                </p>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-2">
+                <a href="#beranda" class="px-4 py-2 rounded-lg bg-sepiaAccent hover:bg-sepiaAccent/90 text-parchment font-mono text-xs uppercase tracking-wider transition-colors">
+                    ↑ Kembali ke Gerbang Pameran
+                </a>
+                <p class="font-mono text-[11px] text-parchment/60">
+                    Project Akhir Sejarah • Tema Gallery Walk
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL (MEMPERBESAR FOTO DOKUMENTASI SEPERTI DI GALERI)       -->
+    <!-- ===================================================================== -->
+    <div id="archive-lightbox" class="fixed inset-0 z-50 hidden bg-ink/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="bg-paperCard border-2 border-goldMuseum rounded-xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-sepiaAccent text-parchment font-mono font-bold text-lg shadow-lg hover:scale-105 transition-transform flex items-center justify-center" aria-label="Tutup Arsip">
+                ✕
+            </button>
+            <div id="lightbox-content" class="flex flex-col items-center">
+                <!-- Konten gambar/SVG akan disuntikkan secara dinamis -->
+            </div>
+            <p id="lightbox-caption" class="font-mono text-xs sm:text-sm text-center text-ink font-bold mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIVITAS GALLERY WALK                                -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Animasi Scroll Reveal saat menyusuri lorong pameran
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        });
+
+        // 2. Fallback Ilustrasi Arsip Klasik jika gambar eksternal gagal dimuat
+        function handleImgFallback(imgElement, labelText) {
+            const container = imgElement.parentElement;
+            container.innerHTML = `
+                <div class="w-full h-full bg-[#E6D8B8] flex flex-col items-center justify-center p-6 text-center border-2 border-dashed border-[#8C3B2B]/40">
+                    <svg class="w-12 h-12 text-[#8C3B2B] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="font-mono text-xs font-bold text-[#2B1E16] tracking-wider">${labelText}</span>
+                    <span class="font-mono text-[10px] text-[#4A382B] mt-1">DOKUMENTASI ARSIP REPUBLIK INDONESIA</span>
+                </div>
+            `;
+        }
+
+        // 3. Fitur Lightbox untuk mengamati foto/arsip lebih dekat
+        function openLightbox(frameElement) {
+            const lightbox = document.getElementById('archive-lightbox');
+            const contentBox = document.getElementById('lightbox-content');
+            const captionBox = document.getElementById('lightbox-caption');
+
+            const img = frameElement.querySelector('img');
+            const svg = frameElement.querySelector('svg');
+            const captions = frameElement.querySelectorAll('p');
+
+            contentBox.innerHTML = '';
+
+            if (img && img.style.display !== 'none') {
+                const clonedImg = document.createElement('img');
+                clonedImg.src = img.src;
+                clonedImg.alt = img.alt;
+                clonedImg.className = 'max-h-[70vh] w-auto rounded border border-ink/30 shadow-md object-contain';
+                contentBox.appendChild(clonedImg);
+            } else if (svg) {
+                const clonedSvg = svg.cloneNode(true);
+                clonedSvg.classList.remove('w-full', 'h-full');
+                clonedSvg.classList.add('w-64', 'h-80', 'rounded', 'border', 'border-ink/30');
+                contentBox.appendChild(clonedSvg);
+            }
+
+            let captionText = '';
+            captions.forEach((p, idx) => {
+                captionText += (idx > 0 ? ' — ' : '') + p.textContent;
+            });
+            captionBox.textContent = captionText;
+
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('archive-lightbox');
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup lightbox dengan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
